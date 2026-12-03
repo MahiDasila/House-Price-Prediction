@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>House Price Prediction</h1>
+
+    <p>Enter your property details to estimate its price.</p>
+
+    <form action="/predict" method="POST">
+
+        <label>Area (Square Feet)</label>
+        <input type="number" name="area" required min="1">
+
+        <label>Bedrooms</label>
+        <input type="number" name="bedrooms" required min="1">
+
+        <label>Bathrooms</label>
+        <input type="number" name="bathrooms" required min="1">
+
+        <label>Stories</label>
+        <input type="number" name="stories" required min="1">
+
+        <label>Parking</label>
+        <input type="number" name="parking" required min="0">
+
+        <label>Main Road</label>
+        <select name="mainroad">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label>Guest Room</label>
+        <select name="guestroom">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label>Basement</label>
+        <select name="basement">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label>Hot Water Heating</label>
+        <select name="hotwater">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label>Air Conditioning</label>
+        <select name="airconditioning">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label>Preferred Area</label>
+        <select name="prefarea">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select>
+
+        <label>Furnishing Status</label>
+        <select name="furnishing">
+            <option value="furnished">Furnished</option>
+            <option value="semi-furnished">Semi-Furnished</option>
+            <option value="unfurnished">Unfurnished</option>
+        </select>
+
+        <button type="submit">Predict Price</button>
+
+    </form>
+
+    {% if prediction is defined %}
+        <div class="result">
+            <h2>Predicted House Price</h2>
+            <h1>{{ prediction }}</h1>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
